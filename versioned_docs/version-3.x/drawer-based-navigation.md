@@ -3,6 +3,7 @@ id: drawer-based-navigation
 title: Drawer navigation
 sidebar_label: Drawer navigation
 ---
+
 The drawer navigator allows you to present a navigation menu to your users. It can be customized out of the box, or you can completely control with a custom component.
 
 This guide covers [createDrawerNavigator](drawer-navigator.md).
@@ -53,7 +54,13 @@ const DrawerNavigator = createDrawerNavigator(
 export default createAppContainer(DrawerNavigator);
 ```
 
-<a href="https://snack.expo.io/@react-navigation/basic-drawer-v3" target="blank" class="run-code-button">&rarr; Run this code</a>
+<a
+  href="https://snack.expo.io/@react-navigation/basic-drawer-v3"
+  target="blank"
+  class="run-code-button"
+>
+  &rarr; Run this code
+</a>
 
 To open and close drawer, use the following helpers to open and close the drawer:
 

@@ -14,9 +14,7 @@ import { NavigationContainer } from '@react-navigation/native';
 export default function App() {
   return (
     <Provider store={store}>
-      <NavigationContainer>
-        {/* Screen configuration */}
-      </NavigationContainer>
+      <NavigationContainer>{/* Screen configuration */}</NavigationContainer>
     </Provider>
   );
 }
@@ -24,18 +22,18 @@ export default function App() {
 
 Notice that we wrap our components in a `Provider` like we'd normally do with `react-redux`. Ta da! Now feel free to use `connect` throughout your app.
 
-### Use a component that is `connect`ed in `options`
+## Use a component that is `connect`ed in `options`
 
 Create a component, `connect` it to the store, then use that component in the `title`.
 
- <samp id="redux-integration" />
+<samp id="redux-integration" />
 
 ```js
 function Counter({ value }) {
   return <Text>Count: {value}</Text>;
 }
 
-const CounterContainer = connect(state => ({ value: state.count }))(Counter);
+const CounterContainer = connect((state) => ({ value: state.count }))(Counter);
 ```
 
 ```js
@@ -46,7 +44,7 @@ const CounterContainer = connect(state => ({ value: state.count }))(Counter);
 />
 ```
 
-### Pass the state you care about as a param to the screen
+## Pass the state you care about as a param to the screen
 
 If the value isn't expected to change, you can just pass it from a connected component to the other screen as a param.
 
@@ -73,7 +71,7 @@ function StaticCounter({ route }) {
 
 So our component will look like this:
 
- <samp id="redux-integration-nav-param" />
+<samp id="redux-integration-nav-param" />
 
 ```js
 <RootStack.Screen

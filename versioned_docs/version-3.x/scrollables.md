@@ -11,7 +11,11 @@ Example
 ```jsx harmony
 import React from 'react';
 import { Text, View } from 'react-native';
-import { createBottomTabNavigator, createAppContainer, FlatList } from 'react-navigation';
+import {
+  createBottomTabNavigator,
+  createAppContainer,
+  FlatList,
+} from 'react-navigation';
 
 const data = new Array(150).fill(0);
 
@@ -44,4 +48,10 @@ const TabNavigator = createBottomTabNavigator({
 export default createAppContainer(TabNavigator);
 ```
 
-<a href="https://snack.expo.io/@react-navigation/basic-scrollables-tab-v3" target="blank" class="run-code-button">&rarr; Run this code</a>
+<a
+  href="https://snack.expo.io/@react-navigation/basic-scrollables-tab-v3"
+  target="blank"
+  class="run-code-button"
+>
+  &rarr; Run this code
+</a>

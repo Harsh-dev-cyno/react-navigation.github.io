@@ -11,33 +11,43 @@ The router is responsible for handling actions dispatched by calling methods on 
 You can make your own router by building an object with the following functions:
 
 - `type` - String representing the type of the router, e.g. `'stack'`, `'tab'`, `'drawer'` etc.
-- `getInitialState` - Function which returns the initial state for the navigator. Receives an options object with `routeNames` and `routeParamList` properties.
-- `getRehydratedState` - Function which rehydrates the full [navigation state](navigation-state.md) from a given partial state. Receives a partial state object and an options object with `routeNames` and `routeParamList` properties.
-- `getStateForRouteNamesChange` - Function which takes the current state and updated list of route names, and returns a new state. Receives the state object and an options object with `routeNames` and `routeParamList` properties.
-- `getStateForAction` - function which takes the current state and action along with an options object with `routeNames` and `routeParamList` properties, and returns a new state. If the action cannot be handled, it should return `null`.
-- `getStateForRouteFocus` - Function which takes the current state and key of a route, and returns a new state with that route focused.
-- `shouldActionChangeFocus` - Function which determines whether the action should also change focus in parent navigator. Some actions such as `NAVIGATE` can change focus in the parent.
+- `getInitialState` - Function that returns the initial state for the navigator. Receives an options object with `routeNames` and `routeParamList` properties.
+- `getRehydratedState` - Function that rehydrates the full [navigation state](navigation-state.md) from a given partial state. Receives a partial state object and an options object with `routeNames` and `routeParamList` properties.
+- `getStateForRouteNamesChange` - Function that takes the current state and updated list of route names, and returns a new state. Receives the state object and an options object with `routeNames` and `routeParamList` properties.
+- `getStateForAction` - Reducer function that takes the current state and action along with an options object with `routeNames` and `routeParamList` properties, and returns a new state. If the action cannot be handled, it should return `null`.
+- `getStateForRouteFocus` - Function that takes the current state and key of a route, and returns a new state with that route focused.
+- `shouldActionChangeFocus` - Function that determines whether the action should also change focus in parent navigator. Some actions such as `NAVIGATE` can change focus in the parent.
 - `actionCreators` - Optional object containing a list of action creators, such as `push`, `pop` etc. These will be used to add helper methods to the `navigation` object to dispatch those actions.
+
+:::info
+
+The functions in the router object should be pure functions, i.e. they should not have any side-effects, mutate parameters or external variables, and should return the same output for the same input.
+
+:::
 
 Example:
 
 ```js
+import { BaseRouter } from '@react-navigation/native';
+import { nanoid } from 'nanoid/non-secure';
+
 const router = {
   type: 'tab',
 
   getInitialState({ routeNames, routeParamList }) {
     const index =
-      options.initialRouteName === undefined
-        ? 0
-        : routeNames.indexOf(options.initialRouteName);
+      options.initialRouteName !== undefined &&
+      routeNames.includes(options.initialRouteName)
+        ? routeNames.indexOf(options.initialRouteName)
+        : 0;
 
     return {
       stale: false,
       type: 'tab',
-      key: shortid(),
+      key: nanoid(),
       index,
       routeNames,
-      routes: routeNames.map(name => ({
+      routes: routeNames.map((name) => ({
         name,
         key: name,
         params: routeParamList[name],
@@ -46,36 +56,32 @@ const router = {
   },
 
   getRehydratedState(partialState, { routeNames, routeParamList }) {
-    const state = partialState;
-
-    if (state.stale === false) {
-      return state as NavigationState;
+    if (partialState.stale === false) {
+      return partialState;
     }
 
-    const routes = state.routes
-      .filter(route => routeNames.includes(route.name))
-      .map(
-        route =>
-          ({
-            ...route,
-            key: route.key || `${route.name}-${shortid()}`,
-            params:
-              routeParamList[route.name] !== undefined
-                ? {
-                    ...routeParamList[route.name],
-                    ...route.params,
-                  }
-                : route.params,
-          } as Route<string>)
-      );
+    const routes = partialState.routes
+      .filter((route) => routeNames.includes(route.name))
+      .map((route) => ({
+        ...route,
+        key: route.key || `${route.name}-${nanoid()}`,
+        params:
+          routeParamList[route.name] !== undefined
+            ? {
+                ...routeParamList[route.name],
+                ...route.params,
+              }
+            : route.params,
+      }));
 
     return {
       stale: false,
       type: 'tab',
-      key: shortid(),
+      key: nanoid(),
       index:
-        typeof state.index === 'number' && state.index < routes.length
-          ? state.index
+        typeof partialState.index === 'number' &&
+        partialState.index < routes.length
+          ? partialState.index
           : 0,
       routeNames,
       routes,
@@ -83,7 +89,7 @@ const router = {
   },
 
   getStateForRouteNamesChange(state, { routeNames }) {
-    const routes = state.routes.filter(route =>
+    const routes = state.routes.filter((route) =>
       routeNames.includes(route.name)
     );
 
@@ -91,12 +97,12 @@ const router = {
       ...state,
       routeNames,
       routes,
-      index: Math.min(state.index, routes.length - 1),
+      index: Math.max(0, Math.min(state.index, routes.length - 1)),
     };
   },
 
   getStateForRouteFocus(state, key) {
-    const index = state.routes.findIndex(r => r.key === key);
+    const index = state.routes.findIndex((r) => r.key === key);
 
     if (index === -1 || index === state.index) {
       return state;
@@ -109,7 +115,7 @@ const router = {
     switch (action.type) {
       case 'NAVIGATE': {
         const index = state.routes.findIndex(
-          route => route.name === action.payload.name
+          (route) => route.name === action.payload.name
         );
 
         if (index === -1) {
@@ -144,9 +150,10 @@ The library ships with a few standard routers:
 
 ## Customizing Routers
 
-You can reuse a router and override the router functions as per your needs, such as customizing how existing actions are handled, adding additional actions etc.
+There are two main ways to customize routers:
 
-See [custom navigators](custom-navigators.md) for details on how to override the router with a custom router in an existing navigator.
+- Override an existing router with the [`UNSTABLE_router`](navigator.md#router) prop on navigators
+- Customized navigators with a custom router, see [extending navigators](custom-navigators.md#extending-navigators)
 
 ### Custom Navigation Actions
 
@@ -155,7 +162,7 @@ Let's say you want to add a custom action to clear the history:
 ```js
 import { TabRouter } from '@react-navigation/native';
 
-const MyTabRouter = options => {
+const MyTabRouter = (options) => {
   const router = TabRouter(options);
 
   return {
@@ -165,7 +172,7 @@ const MyTabRouter = options => {
         case 'CLEAR_HISTORY':
           return {
             ...state,
-            routeKeyHistory: [],
+            history: [],
           };
         default:
           return router.getStateForAction(state, action, options);
@@ -182,7 +189,7 @@ const MyTabRouter = options => {
 };
 ```
 
-Instead of writing a custom router to handle custom actions, you can [pass a function to `dispatch`](navigation-prop.md#dispatch) instead. It's cleaner and recommended instead of overriding routers.
+Instead of writing a custom router to handle custom actions, you can [pass a function to `dispatch`](navigation-object.md#dispatch) instead. It's cleaner and recommended instead of overriding routers.
 
 ### Blocking Navigation Actions
 
@@ -191,7 +198,7 @@ Sometimes you may want to prevent some navigation activity, depending on your ro
 ```js
 import { StackRouter } from '@react-navigation/native';
 
-const MyStackRouter = options => {
+const MyStackRouter = (options) => {
   const router = StackRouter(options);
 
   return {
@@ -214,4 +221,4 @@ const MyStackRouter = options => {
 };
 ```
 
-If you want to prevent going back, the recommended approach is to use the [`beforeRemove` event](preventing-going-back.md).
+If you want to prevent going back, the recommended approach is to use the [`usePreventRemove` hook](preventing-going-back.md).

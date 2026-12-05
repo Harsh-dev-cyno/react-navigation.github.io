@@ -146,7 +146,17 @@ navigation.navigate('Root', { screen: 'Settings' });
 Now, the `Settings` screen will be rendered instead of `Profile` upon navigation.
 
 <summary>
-This may look very different from the way navigation used to work with nested screens previously. The difference is that in the previous versions, all configuration was static, so React Navigation could statically find the list of all the navigators and their screens by recursing into nested configurations. But with dynamic configuration, React Navigation doesn't know which screens are available and where until the navigator containing the screen renders. Normally, a screen doesn't render its contents until you navigate to it, so the configuration of navigators which haven't rendered is not yet available. This makes it necessary to specify the hierarchy you're navigating to. This is also why you should have as little nesting of navigators as possible to keep your code simpler.
+  This may look very different from the way navigation used to work with nested
+  screens previously. The difference is that in the previous versions, all
+  configuration was static, so React Navigation could statically find the list
+  of all the navigators and their screens by recursing into nested
+  configurations. But with dynamic configuration, React Navigation doesn't know
+  which screens are available and where until the navigator containing the
+  screen renders. Normally, a screen doesn't render its contents until you
+  navigate to it, so the configuration of navigators which haven't rendered is
+  not yet available. This makes it necessary to specify the hierarchy you're
+  navigating to. This is also why you should have as little nesting of
+  navigators as possible to keep your code simpler.
 </summary>
 
 ### Passing params to a screen in a nested navigator
@@ -239,13 +249,13 @@ When nesting multiple stack navigators, we recommend nesting at most 2 stack nav
 
 ## Best practices when nesting
 
-We recommend to reduce nesting navigators to minimal. Try to achieve the behavior you want with as little nesting as possible. Nesting has many downsides:
+We recommend reducing navigator nesting to a minimum. Try to achieve the behavior you want with as little nesting as possible. Nesting has many downsides:
 
 - It results in deeply nested view hierarchy which can cause memory and performance issues in lower end devices
-- Nesting same type of navigators (e.g. tabs inside tabs, drawer inside drawer etc.) might lead to a confusing UX
+- Nesting the same type of navigator (e.g. tabs inside tabs, drawer inside drawer etc.) might lead to a confusing UX
 - With excessive nesting, code becomes difficult to follow when navigating to nested screens, configuring deep link etc.
 
-Think of nesting navigators as a way to achieve the UI you want rather than a way to organize your code. If you want to create separate group of screens for organization, instead of using separate navigators, consider doing something like this:
+Think of nesting navigators as a way to achieve the UI you want rather than a way to organize your code. If you want to create separate groups of screens for organization, instead of using separate navigators, consider doing something like this:
 
 ```js
 // Define multiple groups of screens in objects like this

@@ -1,181 +1,402 @@
 ---
 id: static-configuration
-title: Getting started with static API
-sidebar_label: Getting started
+title: Static configuration
+sidebar_label: Static configuration
 ---
 
-React Navigation primarily uses a dynamic component based API. This provides a lot of flexibility, however there are a few drawbacks:
+The bulk of the static configuration is done using the `createXNavigator` functions, e.g. [`createNativeStackNavigator`](native-stack-navigator.md), [`createBottomTabNavigator`](bottom-tab-navigator.md), [`createDrawerNavigator`](drawer-navigator.md) etc. We'll refer to these functions as `createXNavigator` in the rest of this guide.
 
-- The TypeScript types need to be configured manually, which can get verbose and overwhelming.
-- Deep linking needs to be configured separately to match the structure of navigation tree, which can be error prone.
-- The component API can be a bit more verbose than necessary.
+## `createXNavigator`
 
-To address these drawbacks, there's also a static API to configure the navigation tree that trades flexibility for convenience. This API is built into React Navigation, so you don't need to install any additional packages.
+The `createXNavigator` functions take one argument, which is an object with the following properties:
 
-## Basic usage
+- Same props as the navigator component, e.g. `id`, `initialRouteName`, `screenOptions` etc. See [Navigator](navigator.md) as well as the docs for each navigator for more details on the props they accept.
+- `screens` - an object containing configuration for each screen in the navigator.
+- `groups` - an optional object containing groups of screens (equivalent to [`Group`](group.md) in the dynamic API).
 
-The same principles apply to the static API as the dynamic API. We have navigators that can contain multiple screens.
+For example:
 
 ```js
-import * as React from 'react';
-import { View, Text } from 'react-native';
-import { createStaticNavigation } from '@react-navigation/native';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
+const RootStack = createNativeStackNavigator({
+  initialRouteName: 'Home',
+  screenOptions: {
+    headerTintColor: 'white',
+    headerStyle: {
+      backgroundColor: 'tomato',
+    },
+  },
+  screens: {
+    Home: HomeScreen,
+    Profile: ProfileScreen,
+  },
+});
+```
 
-function HomeScreen() {
-  return (
-    <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-      <Text>Home Screen</Text>
-    </View>
-  );
+### `screens`
+
+The `screens` object can contain key value pairs where the key is the name of the screen and the value can be several things:
+
+- A component to render:
+
+  ```js
+  const RootStack = createNativeStackNavigator({
+    screens: {
+      Home: HomeScreen,
+    },
+  });
+  ```
+
+- A navigator configured using `createXNavigator` for nested navigators:
+
+  ```js
+  const HomeTabs = createBottomTabNavigator({
+    screens: {
+      Groups: GroupsScreen,
+      Chats: ChatsScreen,
+    },
+  });
+
+  const RootStack = createNativeStackNavigator({
+    screens: {
+      Home: HomeTabs,
+    },
+  });
+  ```
+
+- An object containing configuration for the screen. This configuration contains the various properties:
+
+  ```js
+  const RootStack = createNativeStackNavigator({
+    screens: {
+      Home: {
+        screen: HomeScreen,
+        linking: {
+          path: 'home',
+        },
+      },
+    },
+  });
+  ```
+
+  See [Screen configuration](#screen-configuration) for more details.
+
+### `groups`
+
+The `groups` object can contain key-value pairs where the key is the name of the group and the value is the group configuration.
+
+The configuration object for a group accepts the [properties described in the Group page](group.md). In addition, the following properties are available when using static configuration:
+
+- `if` - this can be used to conditionally render the group and works the same as the [`if` property in the screen configuration](#if).
+- `screens` - an object containing configuration for each screen in the group. The configuration is the same as the [`screens` object in the navigator configuration](#screens).
+
+Example:
+
+```js
+const RootStack = createNativeStackNavigator({
+  screens: {
+    Home: HomeScreen,
+    Profile: ProfileScreen,
+  },
+  groups: {
+    Guest: {
+      if: useIsGuest,
+      screenOptions: {
+        headerShown: false,
+      },
+      screens: {
+        // ...
+      },
+    },
+    User: {
+      if: useIsUser,
+      screens: {
+        // ...
+      },
+    },
+  },
+});
+```
+
+### Screen configuration
+
+The configuration object for a screen accepts the [properties described in the Screen page](screen.md). In addition, the following properties are available when using static configuration:
+
+#### `createXScreen`
+
+Each navigator exports a helper function to create screen configurations with proper TypeScript types. These helpers enable type inference for the params in the configuration callbacks such as `options` and `listeners`.
+
+Example usage:
+
+```js
+import {
+  createNativeStackNavigator,
+  createNativeStackScreen,
+} from '@react-navigation/native-stack';
+
+const Stack = createNativeStackNavigator({
+  screens: {
+    Profile: createNativeStackScreen({
+      screen: ProfileScreen,
+      options: ({ route }) => {
+        const userId = route.params.userId;
+
+        return {
+          title: `${userId}'s profile`,
+        };
+      },
+    }),
+  },
+});
+```
+
+Each navigator exports its own helper function:
+
+- `createNativeStackScreen` from `@react-navigation/native-stack`
+- `createStackScreen` from `@react-navigation/stack`
+- `createBottomTabScreen` from `@react-navigation/bottom-tabs`
+- `createDrawerScreen` from `@react-navigation/drawer`
+- `createMaterialTopTabScreen` from `@react-navigation/material-top-tabs`
+
+#### `linking`
+
+[Linking configuration](configuring-links.md) for the screen. It can be either a string for a path or an object with the linking configuration:
+
+```js
+const RootStack = createNativeStackNavigator({
+  screens: {
+    Profile: {
+      screen: ProfileScreen,
+      linking: {
+        path: 'u/:userId',
+        parse: {
+          userId: (id) => id.replace(/^@/, ''),
+        },
+        stringify: {
+          userId: (id) => `@${id}`,
+        },
+      },
+    },
+    Chat: {
+      screen: ChatScreen,
+      linking: 'chat/:chatId',
+    },
+  },
+});
+```
+
+The `linking` object supports the same configuration options described in [Configuring links](configuring-links.md) such as `parse`, `stringify` and `exact`.
+
+To make deep links work on native apps, you also need to [configure your app](deep-linking.md) and pass `prefixes` to the navigation component returned by [`createStaticNavigation`](static-configuration.md#createstaticnavigation):
+
+```js
+const Navigation = createStaticNavigation(RootStack);
+
+const linking = {
+  prefixes: ['https://example.com', 'example://'],
+};
+
+function App() {
+  return <Navigation linking={linking} />;
 }
+```
 
+#### `if`
+
+Callback to determine whether the screen should be rendered or not. It doesn't receive any arguments. This can be useful for conditional rendering of screens, e.g. - if you want to render a different screen for logged in users.
+
+You can use a custom hook to use custom logic to determine the return value:
+
+```js
+const useIsLoggedIn = () => {
+  const { isLoggedIn } = React.useContext(AuthContext);
+
+  return isLoggedIn;
+};
+
+const RootStack = createNativeStackNavigator({
+  screens: {
+    Home: {
+      screen: HomeScreen,
+      if: useIsLoggedIn,
+    },
+  },
+});
+```
+
+The above example will only render the `HomeScreen` if the user is logged in.
+
+For more details, see [Authentication flow](auth-flow.md?config=static).
+
+### Passing dynamic props or wrapping the navigator
+
+To pass dynamic props or wrap the navigator created using `createXNavigator`, you can pass a component to the `with` method:
+
+```js
+const MyDrawer = createDrawerNavigator({
+  screenOptions: {
+    headerTintColor: 'white',
+    headerStyle: {
+      backgroundColor: 'tomato',
+    },
+  },
+  screens: {
+    Home: HomeScreen,
+  },
+}).with(({ Navigator }) => {
+  const isLargeScreen = useIsLargeScreen();
+
+  return (
+    <Navigator
+      screenOptions={{
+        drawerType: isLargeScreen ? 'permanent' : 'front',
+      }}
+    />
+  );
+});
+```
+
+The component passed to `with` receives the `Navigator` component to render as a prop. It accepts any props supported by the navigator.
+
+To provide dynamic values for individual screen options, you can use the callback for [`screenOptions`](screen-options.md#screenoptions-prop-on-the-navigator) and use `route.name` to return different options for different screens:
+
+```js
+const RootStack = createNativeStackNavigator({
+  screens: {
+    Home: HomeScreen,
+    Profile: ProfileScreen,
+  },
+}).with(({ Navigator }) => {
+  const user = useUser();
+
+  return (
+    <Navigator
+      screenOptions={({ route }) => {
+        if (route.name === 'Profile') {
+          return {
+            headerRight:
+              user.id === route.params.userId
+                ? () => <EditButton />
+                : undefined,
+          };
+        }
+
+        return {};
+      }}
+    />
+  );
+});
+```
+
+Similarly, the [`screenListeners`](navigation-events.md#screenlisteners-prop-on-the-navigator) prop can be used to provide dynamic listeners for the screens:
+
+```js
+const RootStack = createNativeStackNavigator({
+  screens: {
+    Home: HomeScreen,
+    Profile: ProfileScreen,
+  },
+}).with(({ Navigator }) => {
+  const user = useUser();
+
+  return (
+    <Navigator
+      screenListeners={({ route }) => {
+        if (route.name === 'Profile') {
+          return {
+            focus: () => {
+              console.log(`Profile of user ${route.params.userId} focused`);
+            },
+          };
+        }
+
+        return {};
+      }}
+    />
+  );
+});
+```
+
+The `screenOptions` and `screenListeners` props passed to the `Navigator` component will be shallow merged with the ones defined in the static config if they are defined in both places.
+
+You can also wrap the `Navigator` component in a provider or any additional UI components:
+
+```js
 const RootStack = createNativeStackNavigator({
   screens: {
     Home: HomeScreen,
   },
+}).with(({ Navigator }) => {
+  return (
+    <MyProvider>
+      <Navigator />
+    </MyProvider>
+  );
 });
+```
 
+Here, the `Navigator` component is wrapped inside a `MyProvider` component.
+
+### Creating a component
+
+The `getComponent()` method on the object returned by `createXNavigator` functions returns a React component to render for the navigator:
+
+```js
+const RootStackNavigator = RootStack.getComponent();
+```
+
+This is useful when [combining static and dynamic APIs](combine-static-with-dynamic.md), and not intended to be used directly if you're using static configuration for your whole app.
+
+## `createStaticNavigation`
+
+The `createStaticNavigation` function takes the static config returned by `createXNavigator` functions and returns a React component to render:
+
+```js
 const Navigation = createStaticNavigation(RootStack);
 
 function App() {
   return <Navigation />;
 }
-
-export default App;
 ```
 
-Let's look at the code above in detail. You can also check the equivalent dynamic API to get a better understanding.
+This component is a wrapper around the `NavigationContainer` component and accepts the [same props and ref as the `NavigationContainer`](navigation-container.md) component. It is intended to be rendered once at the root of your app similar to how you'd use `NavigationContainer` component.
 
-1. To define a navigator, we use the `createXNavigator` function (in this case `createNativeStackNavigator`) and pass it an object with a property called `screens`, which is an object containing configuration for screens - the name of the screen is the key and the value is the component to render:
+### Differences in the `linking` prop
 
-   ```js
-   const RootStack = createNativeStackNavigator({
-     screens: {
-       Home: HomeScreen,
-     },
-   });
-   ```
+Similar to `NavigationContainer`, the component returned by `createStaticNavigation` also accepts a [`linking`](navigation-container.md#linking) prop. However, there are some key differences:
 
-  <details>
-  <summary>Equivalent dynamic API</summary>
-
-   ```js
-   const Stack = createNativeStackNavigator();
-
-   function RootStack() {
-     return (
-       <Stack.Navigator>
-         <Stack.Screen name="Home" component={HomeScreen} />
-       </Stack.Navigator>
-     );
-   }
-   ```
-
-  </details>
-
-1. After defining the navigator, we use it with the `createStaticNavigation` function to create a component to render:
+1. It's not possible to pass a full `config` object to the `linking` prop. It can only accept [`path`](configuring-links.md#apps-under-subpaths) and an [`initialRouteName` for the root navigator](configuring-links.md#rendering-an-initial-route).
+2. The linking config is collected from the [`linking`](#linking) properties specified in the screen configuration.
+3. It's possible to pass `enabled: 'auto'` to automatically generate paths for all leaf screens:
 
    ```js
    const Navigation = createStaticNavigation(RootStack);
 
+   const linking = {
+     enabled: 'auto',
+     prefixes: ['https://example.com', 'example://'],
+   };
+
    function App() {
-     return <Navigation />;
+     return <Navigation linking={linking} />;
    }
    ```
 
-  <details>
-  <summary>Equivalent dynamic API</summary>
+   See [How does automatic path generation work](configuring-links.md#how-does-automatic-path-generation-work) for more details.
 
-   ```js
-   function App() {
-     return (
-       <NavigationContainer>
-         <RootStack />
-       </NavigationContainer>
-     );
-   }
-   ```
+Passing `enabled: true` enables linking support without automatic path generation, which means only the paths specified in the [screen's `linking` configuration](#linking) explicitly will be used for deep linking.
 
-  </details>
+## `createPathConfigForStaticNavigation`
 
-   The component returned by `createStaticNavigation` is similar to the `NavigationContainer` and accepts the [same props](navigation-container.md#props). See [Static API Reference](static-api-reference.md#createstaticnavigation) for more details.
-
-1. If you're using TypeScript, there's one last step to do to for automatic type-checking when using `useNavigation`:
-
-   ```js
-   type RootStackParamList = StaticParamList<typeof RootStack>;
-
-   declare global {
-     namespace ReactNavigation {
-       interface RootParamList extends RootStackParamList {}
-     }
-   }
-   ```
-
-   See [Configuring TypeScript](static-typescript.md) for more details.
-
-For more details on the static API, see [Static API Reference](static-api-reference.md).
-
-## Nested navigators
-
-To nest a navigator, a navigator defined using the static API can be passed as the value for a screen:
+The `createPathConfigForStaticNavigation` function takes the static config returned by `createXNavigator` functions and returns a path config object that can be used within the linking config.
 
 ```js
-const HomeTabs = createBottomTabNavigator({
+const config = {
   screens: {
-    Groups: GroupsScreen,
-    Chats: ChatsScreen,
+    Home: {
+      screens: createPathConfigForStaticNavigation(HomeTabs),
+    },
   },
-});
-
-const RootStack = createNativeStackNavigator({
-  screens: {
-    Home: HomeTabs,
-  },
-});
+};
 ```
 
-<details>
-<summary>Equivalent dynamic API</summary>
-
-```js
-const Tab = createBottomTabNavigator();
-
-function HomeTabs() {
-  return (
-    <Tab.Navigator>
-      <Tab.Screen name="Groups" component={GroupsScreen} />
-      <Tab.Screen name="Chats" component={ChatsScreen} />
-    </Tab.Navigator>
-  );
-}
-
-const Stack = createNativeStackNavigator();
-
-function RootStack() {
-  return (
-    <Stack.Navigator>
-      <Stack.Screen name="Home" component={HomeTabs} />
-    </Stack.Navigator>
-  );
-}
-```
-
-</details>
-
-There are a couple of things to keep in mind when nesting navigators with the static API:
-
-1. With the dynamic API, the navigator component is a regular component and there's no restriction on how it's structured. As long as it has a navigator rendered somewhere in the tree, it will work for the nested navigation. With the static configuration, you must pass the object returned by another static navigator.
-2. You can use a component defined using the dynamic API as the value for a screen in the static API. However, automatic linking configuration and automatic TypeScript types won't work for the screen.
-
-Mixing the static and dynamic APIs is possible, however, in those cases you'll lose the benefits of the static API. See [Combining static and dynamic APIs](static-combine-with-dynamic.md) for more details on some cases where you could mix the two APIs.
-
-## Limitations
-
-The static API is a convenience wrapper around the dynamic API, not a full-replacement. It's not suitable for all use cases. It's important to keep the limitations in mind when using the static API:
-
-- The navigation tree is static with the static API, i.e. the configuration can't be changed dynamically (e.g. updating list of screens or options based on external data).
-- The static configuration doesn't have access to context or props, so you can't use them in options, listeners etc. specified in the static configuration.
-
-The dynamic API is still the primary API and isn't going away. So we recommend to avoid rewriting your app to use the static API if you have type-checking and deep linking setup already. Instead, consider using the static API in new projects where you know you won't need to change the configuration dynamically.
+This is intended to be used when [combining static and dynamic APIs](combine-static-with-dynamic.md).

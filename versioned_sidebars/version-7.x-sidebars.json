@@ -1,120 +1,196 @@
 {
-  "docs": {
-    "Fundamentals": [
-      "getting-started",
-      "hello-react-navigation",
-      "navigating",
-      "params",
-      "headers",
-      "header-buttons",
-      "nesting-navigators",
-      "navigation-lifecycle",
-      "next-steps",
-      "glossary-of-terms",
-      "troubleshooting",
-      "limitations"
-    ],
-    "Guides": [
-      "tab-based-navigation",
-      "drawer-based-navigation",
-      "auth-flow",
-      "handling-safe-area",
-      "hiding-tabbar-in-screens",
-      "status-bar",
-      "modal",
-      "multiple-drawers",
-      "screen-options-resolution",
-      "custom-android-back-button-handling",
-      "shared-element-transitions",
-      "preventing-going-back",
-      "function-after-focusing-screen",
-      "connecting-navigation-prop",
-      "navigating-without-navigation-prop",
-      "deep-linking",
-      "configuring-links",
-      "web-support",
-      "server-rendering",
-      "screen-tracking",
-      "themes",
-      "state-persistence",
-      "testing",
-      "typescript",
-      "redux-integration",
-      "MST-integration",
-      "upgrading-from-6.x"
-    ],
-    "Static configuration": [
-      "static-configuration",
-      "static-api-reference",
-      "static-typescript",
-      "static-authentication",
-      "static-combine-with-dynamic"
-    ],
-    "Navigators": [
-      "stack-navigator",
-      "native-stack-navigator",
-      "drawer-navigator",
-      "bottom-tab-navigator",
-      "material-top-tab-navigator"
-    ],
-    "Libraries": [
-      "devtools",
-      "elements",
-      "tab-view",
-      "drawer-layout"
-    ],
-    "API reference": [
-      "navigation-container",
-      "server-container",
-      "group",
-      "screen",
-      "screen-options",
-      "route-prop",
-      "navigation-prop",
-      "navigation-context",
-      "navigation-events",
-      "navigation-state",
-      "link",
-      {
-        "type": "category",
-        "label": "Hooks",
-        "items": [
-          "use-navigation",
-          "use-route",
-          "use-navigation-state",
-          "use-focus-effect",
-          "use-is-focused",
-          "use-link-to",
-          "use-link-props",
-          "use-link-builder",
-          "use-scroll-to-top",
-          "use-theme"
-        ]
+  "docs": [
+    {
+      "type": "category",
+      "label": "Fundamentals",
+      "customProps": {
+        "icon": "fundamentals"
       },
-      {
-        "type": "category",
-        "label": "Actions",
-        "items": [
-          "navigation-actions",
-          "stack-actions",
-          "drawer-actions",
-          "tab-actions"
-        ]
-      }
-    ],
-    "Build your own Navigator": [
-      "custom-routers",
-      "custom-navigators"
-    ],
-    "Additional resources": [
-      "migration-guides",
-      "navigation-solutions-and-community-libraries",
-      "more-resources"
-    ],
-    "Meta": [
-      "pitch",
-      "used-by",
-      "contributing"
-    ]
-  }
+      "items": [
+        "getting-started",
+        "hello-react-navigation",
+        "navigating",
+        "params",
+        "headers",
+        "header-buttons",
+        "nesting-navigators",
+        "navigation-lifecycle",
+        "next-steps"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Migration guides",
+      "customProps": {
+        "icon": "upgrade"
+      },
+      "items": ["upgrade-guides", "upgrading-from-6.x", "from-expo-router"]
+    },
+    {
+      "type": "category",
+      "label": "Features",
+      "customProps": {
+        "icon": "features"
+      },
+      "items": [
+        "typescript",
+        "testing",
+        "deep-linking",
+        "configuring-links",
+        "themes",
+        "state-persistence",
+        "web-support",
+        "server-rendering"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Tutorials",
+      "customProps": {
+        "icon": "tutorials"
+      },
+      "items": [
+        "auth-flow",
+        "handling-safe-area",
+        "customizing-tabbar",
+        "hiding-tabbar-in-screens",
+        "status-bar",
+        "modal",
+        "multiple-drawers",
+        "screen-options-resolution",
+        "custom-android-back-button-handling",
+        "shared-element-transitions",
+        "preventing-going-back",
+        "function-after-focusing-screen",
+        "navigation-ref",
+        "screen-tracking"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Static config",
+      "customProps": {
+        "icon": "static"
+      },
+      "items": [
+        "static-configuration",
+        "static-vs-dynamic",
+        "combine-static-with-dynamic"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Navigators",
+      "customProps": {
+        "icon": "navigators"
+      },
+      "items": [
+        "stack-navigator",
+        "native-stack-navigator",
+        "bottom-tab-navigator",
+        "native-bottom-tab-navigator",
+        "drawer-navigator",
+        "material-top-tab-navigator"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Libraries",
+      "customProps": {
+        "icon": "libraries"
+      },
+      "items": ["devtools", "elements", "tab-view", "drawer-layout"]
+    },
+    {
+      "type": "category",
+      "label": "API reference",
+      "customProps": {
+        "icon": "api"
+      },
+      "items": [
+        "navigation-container",
+        "server-container",
+        "navigator",
+        "group",
+        "screen",
+        "screen-options",
+        "route-object",
+        "navigation-object",
+        "navigation-context",
+        "navigation-events",
+        "link",
+        {
+          "type": "category",
+          "collapsible": true,
+          "label": "Hooks",
+          "items": [
+            "use-navigation",
+            "use-route",
+            "use-navigation-state",
+            "use-focus-effect",
+            "use-is-focused",
+            "use-prevent-remove",
+            "use-route-path",
+            "use-link-to",
+            "use-link-props",
+            "use-link-builder",
+            "use-scroll-to-top",
+            "use-theme"
+          ]
+        },
+        {
+          "type": "category",
+          "collapsible": true,
+          "label": "Actions",
+          "items": [
+            "navigation-actions",
+            "stack-actions",
+            "drawer-actions",
+            "tab-actions"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Advanced",
+      "customProps": {
+        "icon": "build"
+      },
+      "items": [
+        "navigation-state",
+        "custom-routers",
+        "custom-navigators",
+        "standard-navigator"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Ecosystem",
+      "customProps": {
+        "icon": "ecosystem"
+      },
+      "items": [
+        "community-solutions",
+        "community-navigators",
+        "community-libraries",
+        "more-resources"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Meta",
+      "customProps": {
+        "icon": "meta"
+      },
+      "items": [
+        "glossary-of-terms",
+        "troubleshooting",
+        "pitch",
+        "used-by",
+        "contributing",
+        "llms"
+      ]
+    }
+  ]
 }

@@ -15,17 +15,12 @@ class Screen1 extends React.Component {
   render() {
     return (
       <SafeAreaView style={[styles.container, { backgroundColor: '#6a51ae' }]}>
-        <StatusBar
-          barStyle="light-content"
-          backgroundColor="#6a51ae"
-        />
-        <Text style={[styles.paragraph, { color: '#fff' }]}>
-          Light Screen
-        </Text>
+        <StatusBar barStyle="light-content" backgroundColor="#6a51ae" />
+        <Text style={[styles.paragraph, { color: '#fff' }]}>Light Screen</Text>
         <Button
           title="Next screen"
           onPress={() => this.props.navigation.navigate('Screen2')}
-          color={isAndroid ? "blue" : "#fff"}
+          color={isAndroid ? 'blue' : '#fff'}
         />
       </SafeAreaView>
     );
@@ -36,13 +31,8 @@ class Screen2 extends React.Component {
   render() {
     return (
       <SafeAreaView style={[styles.container, { backgroundColor: '#ecf0f1' }]}>
-        <StatusBar
-          barStyle="dark-content"
-          backgroundColor="#ecf0f1"
-        />
-        <Text style={styles.paragraph}>
-          Dark Screen
-        </Text>
+        <StatusBar barStyle="dark-content" backgroundColor="#ecf0f1" />
+        <Text style={styles.paragraph}>Dark Screen</Text>
         <Button
           title="Next screen"
           onPress={() => this.props.navigation.navigate('Screen1')}
@@ -54,19 +44,22 @@ class Screen2 extends React.Component {
 ```
 
 ```javascript
-export default StackNavigator({
-  Screen1: {
-    screen: Screen1,
+export default StackNavigator(
+  {
+    Screen1: {
+      screen: Screen1,
+    },
+    Screen2: {
+      screen: Screen2,
+    },
   },
-  Screen2: {
-    screen: Screen2,
-  },
-}, {
-  headerMode: 'none',
-});
+  {
+    headerMode: 'none',
+  }
+);
 ```
 
-![StackNavigator with different StatusBar configs](./assets/statusbar/statusbar-stack-demo.gif)
+![StackNavigator with different StatusBar configs](/assets/statusbar/statusbar-stack-demo.gif)
 
 ```javascript
 export default DrawerNavigator({
@@ -79,7 +72,7 @@ export default DrawerNavigator({
 });
 ```
 
-![DrawerNavigator with different StatusBar configs](./assets/statusbar/statusbar-drawer-demo.gif)
+![DrawerNavigator with different StatusBar configs](/assets/statusbar/statusbar-drawer-demo.gif)
 
 ## TabNavigator
 
@@ -97,9 +90,7 @@ class Screen2 extends React.Component {
   render() {
     return (
       <SafeAreaView style={[styles.container, { backgroundColor: '#ecf0f1' }]}>
-        <Text style={styles.paragraph}>
-          Dark Screen
-        </Text>
+        <Text style={styles.paragraph}>Dark Screen</Text>
         <Button
           title="Next screen"
           onPress={() => this.props.navigation.navigate('Screen1')}
@@ -148,6 +139,6 @@ class Screen2 extends React.Component {
 }
 ```
 
-![TabNavigator with different StatusBar configs](./assets/statusbar/statusbar-tab-demo.gif)
+![TabNavigator with different StatusBar configs](/assets/statusbar/statusbar-tab-demo.gif)
 
 The code used for these demos is available as a [Snack](https://snack.expo.io/r1iuFP6Ez).

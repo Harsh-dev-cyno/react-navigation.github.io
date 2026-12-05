@@ -48,12 +48,6 @@
   border-bottom-right-radius: 0.5rem;
 }
 
-.spiroContainer {
-  color: var(--ifm-home-color-background-secondary);
-  position: absolute;
-  z-index: 0;
-}
-
 .mainContent {
   position: relative;
 }
@@ -62,12 +56,14 @@
   font-size: 4.375rem;
   color: var(--ifm-home-color-text);
   font-weight: 900;
+  margin-bottom: 0.25rem;
 }
 
 .subText {
   font-size: 1.5rem;
   color: var(--ifm-home-color-text);
   font-weight: 600;
+  margin-top: 0;
 }
 
 .buttonContainer {
@@ -80,6 +76,9 @@
 }
 
 .button {
+  --ifm-link-color: var(--ifm-home-color-text);
+  --ifm-link-decoration: none;
+
   border-radius: 0.5rem;
   border: 0.25rem solid var(--ifm-home-color-border);
   padding: 0.75rem 1rem;
@@ -93,12 +92,17 @@
 }
 
 .buttonPrimary {
+  --ifm-link-color: var(--ifm-home-color-background);
+
   background-color: var(--ifm-home-color-border);
   color: var(--ifm-home-color-background);
 }
 
 .button:hover,
 .buttonPrimary:hover {
+  --ifm-link-hover-color: var(--ifm-home-color-background);
+  --ifm-link-hover-decoration: none;
+
   background-color: var(--ifm-home-color-highlight);
   border-color: var(--ifm-home-color-highlight);
   color: var(--ifm-home-color-background);
@@ -116,11 +120,15 @@
 }
 
 .linkText {
+  --ifm-link-color: var(--ifm-home-color-text);
+
   color: var(--ifm-home-color-text);
-  font-weight: bold;
+  font-weight: 500;
 }
 
 .linkText:hover {
+  --ifm-link-hover-color: var(--ifm-home-color-text);
+
   color: var(--ifm-home-color-text);
 }
 

@@ -1,0 +1,204 @@
+{
+  "docs": [
+    {
+      "type": "category",
+      "label": "Fundamentals",
+      "customProps": {
+        "icon": "fundamentals"
+      },
+      "items": [
+        "getting-started",
+        "hello-react-navigation",
+        "navigating",
+        "params",
+        "headers",
+        "header-buttons",
+        "nesting-navigators",
+        "navigation-lifecycle",
+        "next-steps"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Migration guides",
+      "customProps": {
+        "icon": "upgrade"
+      },
+      "items": ["upgrade-guides", "upgrading-from-7.x", "from-expo-router"]
+    },
+    {
+      "type": "category",
+      "label": "Features",
+      "customProps": {
+        "icon": "features"
+      },
+      "items": [
+        "typescript",
+        "testing",
+        "deep-linking",
+        "configuring-links",
+        "themes",
+        "icons",
+        "state-persistence",
+        "data-loading",
+        "suspense",
+        "web-support",
+        "server-rendering"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Tutorials",
+      "customProps": {
+        "icon": "tutorials"
+      },
+      "items": [
+        "auth-flow",
+        "handling-safe-area",
+        "customizing-tabbar",
+        "hiding-tabbar-in-screens",
+        "status-bar",
+        "modal",
+        "multiple-drawers",
+        "screen-options-resolution",
+        "custom-android-back-button-handling",
+        "shared-element-transitions",
+        "preventing-going-back",
+        "function-after-focusing-screen",
+        "navigation-ref",
+        "screen-tracking"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Static config",
+      "customProps": {
+        "icon": "static"
+      },
+      "items": [
+        "static-configuration",
+        "static-vs-dynamic",
+        "combine-static-with-dynamic"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Navigators",
+      "customProps": {
+        "icon": "navigators"
+      },
+      "items": [
+        "stack-navigator",
+        "native-stack-navigator",
+        "bottom-tab-navigator",
+        "drawer-navigator",
+        "material-top-tab-navigator"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Libraries",
+      "customProps": {
+        "icon": "libraries"
+      },
+      "items": ["devtools", "elements", "tab-view", "drawer-layout"]
+    },
+    {
+      "type": "category",
+      "label": "API reference",
+      "customProps": {
+        "icon": "api"
+      },
+      "items": [
+        "navigation-container",
+        "server-container",
+        "navigator",
+        "group",
+        "screen",
+        "screen-options",
+        "route-object",
+        "navigation-object",
+        "navigation-context",
+        "navigation-events",
+        "link",
+        {
+          "type": "category",
+          "collapsible": true,
+          "label": "Hooks",
+          "customProps": {
+            "icon": "hooks"
+          },
+          "items": [
+            "use-navigation",
+            "use-route",
+            "use-navigation-state",
+            "use-focus-effect",
+            "use-is-focused",
+            "use-prevent-remove",
+            "use-route-path",
+            "use-link-to",
+            "use-link-props",
+            "use-link-builder",
+            "use-scroll-to-top",
+            "use-theme"
+          ]
+        },
+        {
+          "type": "category",
+          "collapsible": true,
+          "label": "Actions",
+          "customProps": {
+            "icon": "actions"
+          },
+          "items": [
+            "navigation-actions",
+            "stack-actions",
+            "drawer-actions",
+            "tab-actions"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Advanced",
+      "customProps": {
+        "icon": "build"
+      },
+      "items": [
+        "navigation-state",
+        "custom-routers",
+        "custom-navigators",
+        "standard-navigator"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Ecosystem",
+      "customProps": {
+        "icon": "ecosystem"
+      },
+      "items": [
+        "community-solutions",
+        "community-navigators",
+        "community-libraries",
+        "more-resources"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Meta",
+      "customProps": {
+        "icon": "meta"
+      },
+      "items": [
+        "glossary-of-terms",
+        "troubleshooting",
+        "pitch",
+        "used-by",
+        "contributing",
+        "llms"
+      ]
+    }
+  ]
+}

@@ -8,11 +8,11 @@ React Native Tab View is a cross-platform Tab View component for React Native im
 
 It follows material design guidelines by default, but you can also use your own custom tab bar or position the tab bar at the bottom.
 
-<div style={{ display: 'flex', margin: '16px 0' }}>
-  <img src="/assets/libraries/tab-view.gif" width="360px" alt="React Native Tab View Demo" />
-</div>
+<video playsInline autoPlay muted loop>
+  <source src="/assets/libraries/tab-view/tab-view.mp4" />
+</video>
 
-This package doesn't integrate with React Navigation. If you want to integrate the tab view with React Navigation's navigation system, e.g. want to show screens in the tab bar and be able to navigate between them using `navigation.navigate` etc, use [Material Top Tab Navigator](material-top-tab-navigator.md) instead.
+If you need React Navigation integration, e.g. show screens in the tab bar and be able to navigate between them using `navigation.navigate` etc, use [Material Top Tab Navigator](material-top-tab-navigator.md) instead.
 
 ## Installation
 
@@ -22,29 +22,44 @@ To use this package, open a Terminal in the project root and run:
 npm install react-native-tab-view
 ```
 
-Next, install [`react-native-pager-view`](https://github.com/callstack/react-native-viewpager) if you plan to support iOS and Android.
+The library depends on [`react-native-pager-view`](https://github.com/callstack/react-native-pager-view) for rendering the pages.
 
-If you are using Expo, to ensure that you get the compatible versions of the libraries, run:
+<FrameworkTabs>
+<TabItem value='expo'>
+
+If you have a Expo managed project, in your project directory, run:
 
 ```bash
-expo install react-native-pager-view
+npx expo install react-native-pager-view
 ```
 
-If you are not using Expo, run the following:
+</TabItem>
+<TabItem value='community-cli'>
+
+If you have a bare React Native project, in your project directory, run:
 
 ```bash npm2yarn
 npm install react-native-pager-view
 ```
 
-We're done! Now you can build and run the app on your device/simulator.
+</TabItem>
+</FrameworkTabs>
+
+If you're on a Mac and developing for iOS, you also need to install [pods](https://cocoapods.org/) to complete the linking.
+
+```bash
+npx pod-install ios
+```
 
 ## Quick start
 
-```js
+```js name="React Native Tab View" snack
+// codeblock-focus-start
 import * as React from 'react';
 import { View, useWindowDimensions } from 'react-native';
 import { TabView, SceneMap } from 'react-native-tab-view';
 
+// codeblock-focus-end
 const FirstRoute = () => (
   <View style={{ flex: 1, backgroundColor: '#ff4081' }} />
 );
@@ -53,19 +68,20 @@ const SecondRoute = () => (
   <View style={{ flex: 1, backgroundColor: '#673ab7' }} />
 );
 
+// codeblock-focus-start
 const renderScene = SceneMap({
   first: FirstRoute,
   second: SecondRoute,
 });
 
-export default function TabViewExample() {
-  const layout = useWindowDimensions();
+const routes = [
+  { key: 'first', title: 'First' },
+  { key: 'second', title: 'Second' },
+];
 
+export default function App() {
+  const layout = useWindowDimensions();
   const [index, setIndex] = React.useState(0);
-  const [routes] = React.useState([
-    { key: 'first', title: 'First' },
-    { key: 'second', title: 'Second' },
-  ]);
 
   return (
     <TabView
@@ -76,14 +92,8 @@ export default function TabViewExample() {
     />
   );
 }
+// codeblock-focus-end
 ```
-
-[Try this example on Snack](https://snack.expo.io/@satya164/react-native-tab-view-quick-start)
-
-## More examples on Snack
-
-- [Custom Tab Bar](https://snack.expo.io/@satya164/react-native-tab-view-custom-tabbar)
-- [Lazy Load](https://snack.expo.io/@satya164/react-native-tab-view-lazy-load)
 
 ## API reference
 
@@ -207,7 +217,7 @@ If you need to pass additional props, use a custom `renderScene` function:
 const renderScene = ({ route }) => {
   switch (route.key) {
     case 'first':
-      return <FirstRoute foo={this.props.foo} />;
+      return <FirstRoute foo={props.foo} />;
     case 'second':
       return <SecondRoute />;
     default:
@@ -240,6 +250,102 @@ If this is not specified, the default tab bar is rendered. You pass this props t
 />
 ```
 
+Example:
+
+```js
+import * as React from 'react';
+import {
+  Animated,
+  StyleSheet,
+  TouchableOpacity,
+  View,
+  useWindowDimensions,
+} from 'react-native';
+import { SceneMap, TabView } from 'react-native-tab-view';
+
+const FirstRoute = () => (
+  <View style={[styles.scene, { backgroundColor: '#ff4081' }]} />
+);
+
+const SecondRoute = () => (
+  <View style={[styles.scene, { backgroundColor: '#673ab7' }]} />
+);
+
+const renderScene = SceneMap({
+  first: FirstRoute,
+  second: SecondRoute,
+});
+
+const routes = [
+  { key: 'first', title: 'First' },
+  { key: 'second', title: 'Second' },
+];
+
+// codeblock-focus-start
+const renderTabBar = ({ navigationState, position, jumpTo }) => {
+  const inputRange = navigationState.routes.map((_, index) => index);
+
+  return (
+    <View style={styles.tabBar}>
+      {navigationState.routes.map((route, index) => {
+        const opacity = position.interpolate({
+          inputRange,
+          outputRange: inputRange.map((inputIndex) =>
+            inputIndex === index ? 1 : 0.5
+          ),
+        });
+
+        return (
+          <TouchableOpacity
+            key={route.key}
+            style={styles.tabItem}
+            onPress={() => jumpTo(route.key)}
+          >
+            <Animated.Text style={[styles.label, { opacity }]}>
+              {route.title}
+            </Animated.Text>
+          </TouchableOpacity>
+        );
+      })}
+    </View>
+  );
+};
+
+export default function App() {
+  const layout = useWindowDimensions();
+  const [index, setIndex] = React.useState(0);
+
+  return (
+    <TabView
+      navigationState={{ index, routes }}
+      renderScene={renderScene}
+      // highlight-next-line
+      renderTabBar={renderTabBar}
+      onIndexChange={setIndex}
+      initialLayout={{ width: layout.width }}
+    />
+  );
+}
+// codeblock-focus-end
+
+const styles = StyleSheet.create({
+  scene: {
+    flex: 1,
+  },
+  tabBar: {
+    flexDirection: 'row',
+  },
+  tabItem: {
+    alignItems: 'center',
+    flex: 1,
+    padding: 16,
+  },
+  label: {
+    color: '#000',
+  },
+});
+```
+
 ##### `tabBarPosition`
 
 Position of the tab bar in the tab view. Possible values are `'top'` and `'bottom'`. Defaults to `'top'`.
@@ -248,11 +354,11 @@ Position of the tab bar in the tab view. Possible values are `'top'` and `'botto
 
 Function which takes an object with the current route and returns a boolean to indicate whether to lazily render the scenes.
 
-By default all scenes are rendered to provide a smoother swipe experience. But you might want to defer the rendering of unfocused scenes until the user sees them. To enable lazy rendering for a particular scene, return `true` from `getLazy` for that `route`:
+By default all scenes are rendered to provide a smoother swipe experience. But you might want to defer the rendering of unfocused scenes until the user sees them. To enable lazy rendering for a particular scene, return `true` from `lazy` for that `route`:
 
 ```js
 <TabView
-  lazy={({ route }) => route.name === 'Albums'}
+  lazy={({ route }) => route.key === 'albums'}
   ...
 />
 ```
@@ -262,9 +368,71 @@ When you enable lazy rendering for a screen, it will usually take some time to r
 You can also pass a boolean to enable lazy for all of the scenes:
 
 ```js
-<TabView
-  lazy
-/>
+<TabView lazy />
+```
+
+Example:
+
+```js
+import * as React from 'react';
+import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { SceneMap, TabView } from 'react-native-tab-view';
+
+const FirstRoute = () => (
+  <View style={[styles.scene, { backgroundColor: '#ff4081' }]} />
+);
+
+const SecondRoute = () => (
+  <View style={[styles.scene, { backgroundColor: '#673ab7' }]} />
+);
+
+// codeblock-focus-start
+const renderLazyPlaceholder = ({ route }) => {
+  return (
+    <View style={styles.scene}>
+      <Text>Loading {route.title}...</Text>
+    </View>
+  );
+};
+
+// codeblock-focus-end
+const renderScene = SceneMap({
+  first: FirstRoute,
+  second: SecondRoute,
+});
+
+const routes = [
+  { key: 'first', title: 'First' },
+  { key: 'second', title: 'Second' },
+];
+
+// codeblock-focus-start
+export default function App() {
+  const layout = useWindowDimensions();
+  const [index, setIndex] = React.useState(0);
+
+  return (
+    <TabView
+      // highlight-next-line
+      lazy
+      navigationState={{ index, routes }}
+      renderScene={renderScene}
+      // highlight-next-line
+      renderLazyPlaceholder={renderLazyPlaceholder}
+      onIndexChange={setIndex}
+      initialLayout={{ width: layout.width }}
+    />
+  );
+}
+// codeblock-focus-end
+
+const styles = StyleSheet.create({
+  scene: {
+    alignItems: 'center',
+    flex: 1,
+    justifyContent: 'center',
+  },
+});
 ```
 
 ##### `lazyPreloadDistance`
@@ -287,11 +455,23 @@ String indicating whether the keyboard gets dismissed in response to a drag gest
 - `'on-drag'`: the keyboard is dismissed when a drag begins.
 - `'none'`: drags do not dismiss the keyboard.
 
+##### `overScrollMode`
+
+Used to override default value of pager's overScroll mode.
+
+Possible values:
+
+- `'auto'` (default): Allow a user to over-scroll this view only if the content is large enough to meaningfully scroll.
+- `'always'`: Always allow a user to over-scroll this view.
+- `'never'`: Never allow a user to over-scroll this view.
+
+Only supported on Android.
+
 ##### `swipeEnabled`
 
 Boolean indicating whether to enable swipe gestures. Swipe gestures are enabled by default. Passing `false` will disable swipe gestures, but the user can still switch tabs by pressing the tab bar.
 
-#### `animationEnabled`
+##### `animationEnabled`
 
 Enables animation when changing tab. By default it's true.
 
@@ -313,14 +493,6 @@ Object containing the initial height and width of the screens. Passing this will
   ...
 />
 ```
-
-##### `overScrollMode`
-
-Used to override default value of pager's overScroll mode. Can be `auto`, `always` or `never` (Android only).
-
-##### `sceneContainerStyle`
-
-Style to apply to the view wrapping each screen. You can pass this to override some default styles such as overflow clipping:
 
 ##### `pagerStyle`
 
@@ -358,74 +530,6 @@ return (
 
 #### TabBar Props
 
-##### `getLabelText`
-
-Function which takes an object with the current route and returns the label text for the tab. Uses `route.title` by default.
-
-```js
-<TabBar
-  getLabelText={({ route }) => route.title}
-  ...
-/>
-```
-
-##### `getAccessible`
-
-Function which takes an object with the current route and returns a boolean to indicate whether to mark a tab as `accessible`. Defaults to `true`.
-
-##### `getAccessibilityLabel`
-
-Function which takes an object with the current route and returns a accessibility label for the tab button. Uses `route.accessibilityLabel` by default if specified, otherwise uses the route title.
-
-```js
-<TabBar
-  getAccessibilityLabel={({ route }) => route.accessibilityLabel}
-  ...
-/>
-```
-
-##### `getTestID`
-
-Function which takes an object with the current route and returns a test id for the tab button to locate this tab button in tests. Uses `route.testID` by default.
-
-```js
-<TabBar
-  getTestID={({ route }) => route.testID}
-  ...
-/>
-```
-
-##### `renderIcon`
-
-Function which takes an object with the current route, focused status and color and returns a custom React Element to be used as a icon.
-
-```js
-<TabBar
-  renderIcon={({ route, focused, color }) => (
-    <Icon
-      name={focused ? 'albums' : 'albums-outlined'}
-      color={color}
-    />
-  )}
-  ...
-/>
-```
-
-##### `renderLabel`
-
-Function which takes an object with the current route, focused status and color and returns a custom React Element to be used as a label.
-
-```js
-<TabBar
-  renderLabel={({ route, focused, color }) => (
-    <Text style={{ color, margin: 8 }}>
-      {route.title}
-    </Text>
-  )}
-  ...
-/>
-```
-
 ##### `renderTabBarItem`
 
 Function which takes a `TabBarItemProps` object and returns a custom React Element to be used as a tab button.
@@ -433,10 +537,6 @@ Function which takes a `TabBarItemProps` object and returns a custom React Eleme
 ##### `renderIndicator`
 
 Function which takes an object with the current route and returns a custom React Element to be used as a tab indicator.
-
-##### `renderBadge`
-
-Function which takes an object with the current route and returns a custom React Element to be used as a badge.
 
 ##### `onTabPress`
 
@@ -497,13 +597,19 @@ By default, all tab items take up the same pre-calculated width based on the wid
 
 Style to apply to the active indicator.
 
+The indicator takes the same width as the tab item by default. It can be customized in a few ways:
+
+- To make it smaller by a certain amount, you can add a horizontal margin, e.g. `{ marginHorizontal: 10 }`.
+- Adding specific width will position the indicator at the left of the tab, e.g. `{ width: 20 }`.
+- To center it in the tab when a custom width is specified, you can specify `margin` as `'auto'`, e.g. `{ width: 20, marginHorizontal: 'auto' }`.
+
+When the `tabStyle` has `width: 'auto'` and no explicit `width` is specified for the indicator, it is scaled to the width with `transform: [{ scaleX }]` for smooth animations. So specifying a `borderRadius` won't work as expected.
+
+If you need more control, you can use [`renderIndicator`](#renderindicator) to render a custom indicator instead.
+
 ##### `indicatorContainerStyle`
 
 Style to apply to the container view for the indicator.
-
-##### `labelStyle`
-
-Style to apply to the tab item label.
 
 ##### `contentContainerStyle`
 
@@ -515,11 +621,118 @@ Style to apply to the tab bar container.
 
 ##### `gap`
 
-Define a spacing between tabs.
+Spacing between the tab items.
+
+##### `testID` (`TabBar`)
+
+Test ID for the tab bar. Can be used for scrolling the tab bar in tests
+
+#### Options
+
+Options describe how each tab should be configured. There are 2 ways to specify options:
+
+- `commonOptions`: Options that apply to all tabs.
+- `options`: Options that apply to specific tabs. It has the route key as the key and the object with options.
+
+Example:
+
+```js
+<TabView
+  commonOptions={{
+    icon: ({ route, focused, color }) => (
+      <Icon name={route.icon} color={color} />
+    ),
+  }}
+  options={{
+    albums: {
+      labelText: 'Albums',
+    },
+    profile: {
+      labelText: 'Profile',
+    },
+  }}
+/>
+```
+
+The following options are available:
+
+##### `accessibilityLabel`
+
+Accessibility label for the tab button. Uses `route.accessibilityLabel` by default if specified, otherwise uses the route title.
+
+##### `accessible`
+
+Whether to mark the tab as `accessible`. Defaults to `true`.
 
 ##### `testID`
 
-Test id for the tabBar. Can be used for scrolling the tab bar in tests
+Test ID for the tab button. Uses `route.testID` by default.
+
+##### `labelText`
+
+Label text for the tab button. Uses `route.title` by default.
+
+##### `labelAllowFontScaling`
+
+Whether label font should scale to respect Text Size accessibility settings. Defaults to `true`.
+
+##### `href`
+
+URL to use for the anchor tag for the tab button on the Web.
+
+##### `label`
+
+A function that returns a custom React Element to be used as a label. The function receives an object with the following properties:
+
+- `route` - The route object for the tab.
+- `labelText` - The label text for the tab specified in the `labelText` option or the `route title`.
+- `focused` - Whether the label is for the focused state.
+- `color` - The color of the label.
+- `allowFontScaling` - Whether label font should scale to respect Text Size accessibility settings.
+- `style` - The style object for the label.
+
+```js
+label: ({ route, labelText, focused, color }) => (
+  <Text style={{ color, margin: 8 }}>{labelText ?? route.name}</Text>
+);
+```
+
+##### `labelStyle`
+
+Style to apply to the tab item label.
+
+##### `icon`
+
+A function that returns a custom React Element to be used as an icon. The function receives an object with the following properties:
+
+- `route` - The route object for the tab.
+- `focused` - Whether the icon is for the focused state.
+- `color` - The color of the icon.
+- `size` - The size of the icon.
+
+```js
+icon: ({ route, focused, color }) => (
+  <Icon name={focused ? 'albums' : 'albums-outlined'} color={color} />
+);
+```
+
+##### `badge`
+
+A function that returns a custom React Element to be used as a badge. The function receives an object with the following properties:
+
+- `route` - The route object for the tab.
+
+```js
+badge: ({ route }) => (
+  <View
+    style={{ backgroundColor: 'red', width: 20, height: 20, borderRadius: 10 }}
+  />
+);
+```
+
+##### `sceneStyle`
+
+Style to apply to the view wrapping each screen. You can pass this to override some default styles such as overflow clipping.
 
 ## Optimization Tips
 

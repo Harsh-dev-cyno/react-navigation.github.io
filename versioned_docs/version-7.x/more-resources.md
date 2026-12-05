@@ -1,10 +1,12 @@
 ---
 id: more-resources
-title: More Resources
-sidebar_label: More Resources
+title: More resources
+sidebar_label: More resources
 ---
 
 ## Talks
+
+These are historical talks from earlier React Navigation versions.
 
 - [Mobile App Development with React Native at Harvard Extension School](https://cs50.harvard.edu/mobile/2018/): Lecture 6 covers React Navigation, includes exercises, slides, and video.
 

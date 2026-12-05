@@ -1,15 +1,12 @@
 ---
 title: React Navigation meets native
-author: Michał Osadnik
-author_url: https://twitter.com/mosdnk
-author_title: Core Team
-author_image_url: https://avatars3.githubusercontent.com/u/25709300?s=460&v=4
+authors: michal
 tags: [announcement]
 ---
 
 React Navigation steps firmly into the next level and we’re very excited to announce to you something great happening in React Navigation codebase.
 
-<!--truncate-->
+{/* truncate */}
 
 ## Make it custom
 
@@ -35,8 +32,16 @@ After years of growing development, we need to admit that we’re not always abl
 
 Thanks to the great work of Krzysztof Magiera for [React Native Screens](https://github.com/kmagiera/react-native-screens) library now we can use truly native components instead of JS replicas.
 
-<img src="/assets/blog/android-native-stack.gif" height="530" alt="Native Stack on Android" />
-<img src="/assets/blog/ios-native-stack.gif" height="530" alt="Native Stack on iOS" />
+<img
+  src="/assets/blog/5.x/android-native-stack.gif"
+  height="530"
+  alt="Native Stack on Android"
+/>
+<img
+  src="/assets/blog/5.x/ios-native-stack.gif"
+  height="530"
+  alt="Native Stack on iOS"
+/>
 
 We believe you will find it useful in your projects and strongly encourage you to get acquainted with our [documentation](https://github.com/kmagiera/react-native-screens/native-stack). Things that I’m the most excited about are iOS header animations!
 

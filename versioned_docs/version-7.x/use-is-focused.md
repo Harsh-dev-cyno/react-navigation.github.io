@@ -4,23 +4,51 @@ title: useIsFocused
 sidebar_label: useIsFocused
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 We might want to render different content based on the current focus state of the screen. The library exports a `useIsFocused` hook to make this easier:
 
-<samp id="use-is-focused" />
-
-```js
+```js name="useIsFocused hook" snack static2dynamic
+import * as React from 'react';
+import { View, Text } from 'react-native';
+import { createStaticNavigation } from '@react-navigation/native';
+import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
+// codeblock-focus-start
 import { useIsFocused } from '@react-navigation/native';
 
-// ...
-
-function Profile() {
+function ProfileScreen() {
+  // This hook returns `true` if the screen is focused, `false` otherwise
+  // highlight-next-line
   const isFocused = useIsFocused();
 
-  return <Text>{isFocused ? 'focused' : 'unfocused'}</Text>;
+  return (
+    <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
+      <Text>{isFocused ? 'focused' : 'unfocused'}</Text>
+    </View>
+  );
+}
+// codeblock-focus-end
+
+function HomeScreen() {
+  return <View />;
+}
+
+const MyTabs = createMaterialTopTabNavigator({
+  screens: {
+    Home: HomeScreen,
+    Profile: ProfileScreen,
+  },
+});
+
+const Navigation = createStaticNavigation(MyTabs);
+
+export default function App() {
+  return <Navigation />;
 }
 ```
 
-Note that using this hook triggers a re-render for the screen when it changes focus. This might cause lags during the animation if your screen is heavy. You might want to extract the expensive parts to separate components and use [`React.memo`](https://reactjs.org/docs/react-api.html#reactmemo) or [`React.PureComponent`](https://reactjs.org/docs/react-api.html#reactpurecomponent) to minimize re-renders for them.
+Note that using this hook triggers a re-render for the component when the screen it's in changes focus. This might cause lags during the animation if your component is heavy. You might want to extract the expensive parts to separate components and use [`React.memo`](https://react.dev/reference/react/memo) or [`React.PureComponent`](https://react.dev/reference/react/PureComponent) to minimize re-renders for them.
 
 ## Using with class component
 
@@ -35,7 +63,7 @@ class Profile extends React.Component {
 }
 
 // Wrap and export
-export default function(props) {
+export default function (props) {
   const isFocused = useIsFocused();
 
   return <Profile {...props} isFocused={isFocused} />;

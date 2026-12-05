@@ -10,7 +10,7 @@ As an example, consider a screen where user is selecting items in a list, and a 
 
 Returning `true` from `onBackPress` denotes that we have handled the event, and react-navigation's listener will not get called, thus not popping the screen. Returning `false` will cause the event to bubble up and react-navigation's listener will pop the screen.
 
-<samp id="custom-android-back-button"/>
+<samp id="custom-android-back-button" />
 
 ```js
 function ScreenWithCustomBackBehavior() {
@@ -42,6 +42,6 @@ The presented approach will work well for screens that are shown in a `StackNavi
 
 If instead of overriding system back button, you'd like to prevent going back from the screen, see docs for [preventing going back](preventing-going-back.md).
 
-### Why not use component lifecycle methods
+## Why not use component lifecycle methods
 
 At first, you may be inclined to use `componentDidMount` to subscribe for the back press event and `componentWillUnmount` to unsubscribe, or use `useEffect` to add the listener. This approach will not work - learn more about this in [navigation lifecycle](navigation-lifecycle.md).

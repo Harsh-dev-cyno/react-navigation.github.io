@@ -44,7 +44,13 @@ const TabNavigator = createBottomTabNavigator({
 export default createAppContainer(TabNavigator);
 ```
 
-<a href="https://snack.expo.io/@react-navigation/basic-tabs-v3" target="blank" class="run-code-button">&rarr; Run this code</a>
+<a
+  href="https://snack.expo.io/@react-navigation/basic-tabs-v3"
+  target="blank"
+  class="run-code-button"
+>
+  &rarr; Run this code
+</a>
 
 ## Customizing the appearance
 
@@ -91,7 +97,13 @@ export default createBottomTabNavigator(
 );
 ```
 
-<a href="https://snack.expo.io/@react-navigation/tabs-with-icons-v3" target="blank" class="run-code-button">&rarr; Run this code</a>
+<a
+  href="https://snack.expo.io/@react-navigation/tabs-with-icons-v3"
+  target="blank"
+  class="run-code-button"
+>
+  &rarr; Run this code
+</a>
 
 Let's dissect this:
 
@@ -140,7 +152,7 @@ export default class IconWithBadge extends React.Component {
 From UI perspective this component is ready to use, but you still need to find some way to pass down the badge count properly from somewhere else, like using [React Context](https://reactjs.org/docs/context.html), [Redux](https://redux.js.org/), [MobX](https://mobx.js.org/) or [event emitters](https://github.com/facebook/react-native/blob/master/Libraries/vendor/emitter/EventEmitter.js).
 
 ```js
-const HomeIconWithBadge = props => {
+const HomeIconWithBadge = (props) => {
   // You should pass down the badgeCount in some other ways like React Context API, Redux, MobX or event emitters.
   return <IconWithBadge {...props} badgeCount={3} />;
 };
@@ -183,7 +195,13 @@ class SettingsScreen extends React.Component {
 }
 ```
 
-<a href="https://snack.expo.io/@react-navigation/jumping-between-tabs-v3" target="blank" class="run-code-button">&rarr; Run this code</a>
+<a
+  href="https://snack.expo.io/@react-navigation/jumping-between-tabs-v3"
+  target="blank"
+  class="run-code-button"
+>
+  &rarr; Run this code
+</a>
 
 ## A stack navigator for each tab
 
@@ -255,7 +273,13 @@ export default createAppContainer(
 );
 ```
 
-<a href="https://snack.expo.io/@react-navigation/stacks-in-tabs-v3" target="blank" class="run-code-button">&rarr; Run this code</a>
+<a
+  href="https://snack.expo.io/@react-navigation/stacks-in-tabs-v3"
+  target="blank"
+  class="run-code-button"
+>
+  &rarr; Run this code
+</a>
 
 ## Why do we need a TabNavigator instead of TabBarIOS or some other component?
 

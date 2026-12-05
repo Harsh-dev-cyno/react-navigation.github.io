@@ -4,25 +4,75 @@ title: useScrollToTop
 sidebar_label: useScrollToTop
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 The expected native behavior of scrollable components is to respond to events from navigation that will scroll to top when tapping on the active tab as you would expect from native tab bars.
 
-In order to achieve it we export `useScrollToTop` which accept ref to scrollable component (e,g. `ScrollView` or `FlatList`).
+In order to achieve it we export `useScrollToTop`, which accepts a ref to a scrollable component (e.g. `ScrollView` or `FlatList`).
 
 Example:
 
-<samp id="use-scroll-to-top" />
-
-```js
+```js name="useScrollToTop hook" snack static2dynamic
 import * as React from 'react';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { createStaticNavigation } from '@react-navigation/native';
+import { View, Image } from 'react-native';
+// codeblock-focus-start
 import { ScrollView } from 'react-native';
 import { useScrollToTop } from '@react-navigation/native';
 
 function Albums() {
   const ref = React.useRef(null);
 
+  // highlight-next-line
   useScrollToTop(ref);
 
-  return <ScrollView ref={ref}>{/* content */}</ScrollView>;
+  return (
+    <ScrollView ref={ref}>
+      {/* content */}
+      // codeblock-focus-end
+      <Image
+        source={{ uri: 'https://facebook.github.io/react/logo-og.png' }}
+        style={{ width: 400, height: 400 }}
+        key="1"
+      />
+      <Image
+        source={{ uri: 'https://facebook.github.io/react/logo-og.png' }}
+        style={{ width: 400, height: 400 }}
+        key="2"
+      />
+      <Image
+        source={{ uri: 'https://facebook.github.io/react/logo-og.png' }}
+        style={{ width: 400, height: 400 }}
+        key="3"
+      />
+      <Image
+        source={{ uri: 'https://facebook.github.io/react/logo-og.png' }}
+        style={{ width: 400, height: 400 }}
+        key="4"
+      />
+      // codeblock-focus-start
+    </ScrollView>
+  );
+}
+// codeblock-focus-end
+
+function HomeScreen() {
+  return <View />;
+}
+
+const MyTabs = createBottomTabNavigator({
+  screens: {
+    Home: HomeScreen,
+    Albums: Albums,
+  },
+});
+
+const Navigation = createStaticNavigation(MyTabs);
+
+export default function App() {
+  return <Navigation />;
 }
 ```
 
@@ -31,6 +81,10 @@ function Albums() {
 You can wrap your class component in a function component to use the hook:
 
 ```js
+import * as React from 'react';
+import { ScrollView } from 'react-native';
+import { useScrollToTop } from '@react-navigation/native';
+
 class Albums extends React.Component {
   render() {
     return <ScrollView ref={this.props.scrollRef}>{/* content */}</ScrollView>;
@@ -51,10 +105,13 @@ export default function (props) {
 
 If you require offset to scroll position you can wrap and decorate passed reference:
 
-<samp id="use-scroll-to-top-offset" />
-
-```js
+```js name="useScrollToTop hook - providing scroll offset" snack static2dynamic
 import * as React from 'react';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { View, Image } from 'react-native';
+import { createStaticNavigation } from '@react-navigation/native';
+
+// codeblock-focus-start
 import { ScrollView } from 'react-native';
 import { useScrollToTop } from '@react-navigation/native';
 
@@ -67,6 +124,50 @@ function Albums() {
     })
   );
 
-  return <ScrollView ref={ref}>{/* content */}</ScrollView>;
+  return (
+    <ScrollView ref={ref}>
+      {/* content */}
+      // codeblock-focus-end
+      <Image
+        source={{ uri: 'https://facebook.github.io/react/logo-og.png' }}
+        style={{ width: 400, height: 400 }}
+        key="1"
+      />
+      <Image
+        source={{ uri: 'https://facebook.github.io/react/logo-og.png' }}
+        style={{ width: 400, height: 400 }}
+        key="2"
+      />
+      <Image
+        source={{ uri: 'https://facebook.github.io/react/logo-og.png' }}
+        style={{ width: 400, height: 400 }}
+        key="3"
+      />
+      <Image
+        source={{ uri: 'https://facebook.github.io/react/logo-og.png' }}
+        style={{ width: 400, height: 400 }}
+        key="4"
+      />
+      // codeblock-focus-start
+    </ScrollView>
+  );
+}
+// codeblock-focus-end
+
+function HomeScreen() {
+  return <View />;
+}
+
+const MyTab = createBottomTabNavigator({
+  screens: {
+    Home: HomeScreen,
+    Albums: Albums,
+  },
+});
+
+const Navigation = createStaticNavigation(MyTab);
+
+export default function App() {
+  return <Navigation />;
 }
 ```

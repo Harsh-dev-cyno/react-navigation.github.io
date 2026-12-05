@@ -1,9 +1,6 @@
 ---
 title: React Navigation v5 + React Native Paper = ❤️
-author: Dawid Urbaniak
-author_url: https://twitter.com/trensik
-author_title: Paper Team
-author_image_url: https://avatars0.githubusercontent.com/u/18584155?s=200&v=4
+authors: dawid
 tags: [tutorial, react-native-paper]
 ---
 
@@ -11,7 +8,7 @@ This is a guest post by the [React Native Paper](https://reactnativepaper.com/) 
 
 In this blog post, we'll show you how to build a Twitter clone app using React Navigation v5 and Paper.
 
-<!--truncate-->
+{/* truncate */}
 
 ## Introduction
 
@@ -27,7 +24,11 @@ In this guide, we would like to show you how to integrate React Navigation with 
 
 In the following gif, you can see what is the final version of the app gonna looks like:
 
-<img src="/assets/blog/using-react-navigation-5-with-paper/final-app.gif" height="480" alt="Final Result" />
+<img
+  src="/assets/blog/using-react-navigation-5-with-paper/final-app.gif"
+  height="480"
+  alt="Final Result"
+/>
 
 ## Overview of the App
 
@@ -142,7 +143,11 @@ export const RootNavigator = () => {
 
 That's what we see on a screen:
 
-<img src="/assets/blog/using-react-navigation-5-with-paper/simple-drawer.gif" height="480" alt="Simple Drawer" />
+<img
+  src="/assets/blog/using-react-navigation-5-with-paper/simple-drawer.gif"
+  height="480"
+  alt="Simple Drawer"
+/>
 
 We can open a drawer with a swipe gesture, it looks very smooth. However, the UI doesn't look very impressive so let's add more content to the drawer to make it look just like in the final version.
 
@@ -305,7 +310,11 @@ const styles = StyleSheet.create({
 
 The final version of a drawer looks like this:
 
-<img src="/assets/blog/using-react-navigation-5-with-paper/final-drawer.gif" height="480" alt="Drawer with components from React Native Paper"  />
+<img
+  src="/assets/blog/using-react-navigation-5-with-paper/final-drawer.gif"
+  height="480"
+  alt="Drawer with components from React Native Paper"
+/>
 
 ## Stack Navigator + Paper's Appbar
 
@@ -366,8 +375,8 @@ const Header = ({ scene, previous, navigation }) => {
     options.headerTitle !== undefined
       ? options.headerTitle
       : options.title !== undefined
-      ? options.title
-      : scene.route.name;
+        ? options.title
+        : scene.route.name;
 
   return (
     <Appbar.Header theme={{ colors: { primary: theme.colors.surface } }}>
@@ -385,8 +394,7 @@ const Header = ({ scene, previous, navigation }) => {
           <Avatar.Image
             size={40}
             source={{
-              uri:
-                'https://pbs.twimg.com/profile_images/952545910990495744/b59hSXUd_400x400.jpg',
+              uri: 'https://pbs.twimg.com/profile_images/952545910990495744/b59hSXUd_400x400.jpg',
             }}
           />
         </TouchableOpacity>
@@ -434,8 +442,10 @@ The Function that we pass to `header` prop has access to 3 properties:
 
 Thanks to the **scene** property we can access the title of topmost screen on the stack and display it in the header.
 **Previous** property tells us if there are any other screens lower on the Stack.
+
 <br />
-Finally, **navigation** property allows navigating to different screens e.g. opening a Drawer.
+Finally, **navigation** property allows navigating to different screens e.g.
+opening a Drawer.
 
 The thing that we haven't covered yet and it is very important is how to actually navigate between Stack Navigator screens.
 In case of Tab or Drawer Navigator, we get it out of the box. We can swipe to open/close the Drawer or press a tab to change the scene. In Stack, we have to implement it by ourselves.
@@ -460,7 +470,11 @@ We have covered only the basics of navigating between screens. If you want to le
 
 Now, let's see what does the app looks like with Stack Navigator and Paper's Appbar.
 
-<img src="/assets/blog/using-react-navigation-5-with-paper/stack.gif" height="480" alt="Stack Navigator with React Native Paper's Appbar" />
+<img
+  src="/assets/blog/using-react-navigation-5-with-paper/stack.gif"
+  height="480"
+  alt="Stack Navigator with React Native Paper's Appbar"
+/>
 
 We still miss the last piece of our navigation flow - **Tab Navigator**. Let's move to the next section where we will take care of it.
 
@@ -530,7 +544,11 @@ export const BottomTabs = () => {
 When we check the screen of the phone now, we will see a nice looking, material bottom navigation. What's more, Stack Navigator integrates nicely with Tab.Navigator and we can still navigate to the tweet `Details` screen.
 
 <br />
-<img src="/assets/blog/using-react-navigation-5-with-paper/bottom-navigation.gif" height="480" alt="Stack Navigator with Material Bottom Tabs" />
+<img
+  src="/assets/blog/using-react-navigation-5-with-paper/bottom-navigation.gif"
+  height="480"
+  alt="Stack Navigator with Material Bottom Tabs"
+/>
 
 ## FAB and Portal
 
@@ -688,7 +706,7 @@ import { Notifications } from './notifications';
 
 const Tab = createMaterialBottomTabNavigator();
 
-export const BottomTabs = props => {
+export const BottomTabs = (props) => {
   // Get a name of current screen
   const routeName = getFocusedRouteNameFromRoute(route) ?? 'Feed';
   const isFocused = useIsFocused();
@@ -749,7 +767,11 @@ export const BottomTabs = props => {
 };
 ```
 
-<img src="/assets/blog/using-react-navigation-5-with-paper/fab.gif" height="480" alt="React Native Paper's FAB with Bottom Tabs" />
+<img
+  src="/assets/blog/using-react-navigation-5-with-paper/fab.gif"
+  height="480"
+  alt="React Native Paper's FAB with Bottom Tabs"
+/>
 
 As you can see on the gif, the FAB button works in the same way as in a Twitter app.
 What's more, it even animates icon change properly even though we haven't implemented it. That's the behavior we get from React Native Paper's FAB out of the box.
@@ -874,7 +896,7 @@ export default function Main() {
 
   function toggleTheme() {
     // We will pass this function to Drawer and invoke it on theme switch press
-    setIsDarkTheme(isDark => !isDark);
+    setIsDarkTheme((isDark) => !isDark);
   }
 
   return (
@@ -922,12 +944,19 @@ export function DrawerContent(props) {
 ```
 
 Firstly, we get a current theme using `useTheme` hook from Paper. This means we can check `dark` property on it and pass the correct value to `Switch`.
-<br />Secondly, we pass a `toggleTheme` function to `TouchableRipple` to toggle theme whenever user presses a Switch.
+
+<br />
+Secondly, we pass a `toggleTheme` function to `TouchableRipple` to toggle theme
+whenever user presses a Switch.
 
 You should be able to toggle a switch now and both `Provider` from Paper and `NativeNavigationContainer` from React Navigation will automatically apply correct colors to the components.
 
 <br />
-<img src="/assets/blog/using-react-navigation-5-with-paper/theming.gif" height="480" alt="Theming with React Navigation and React Native Paper" />
+<img
+  src="/assets/blog/using-react-navigation-5-with-paper/theming.gif"
+  height="480"
+  alt="Theming with React Navigation and React Native Paper"
+/>
 
 ## Summary
 
